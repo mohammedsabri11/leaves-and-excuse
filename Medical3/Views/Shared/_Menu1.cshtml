@@ -1,0 +1,76 @@
+﻿ @using Microsoft.AspNet.Identity
+ <!-- Navbar & Hero Start -->
+        <div class="container-xxl position-relative p-0">
+            <nav class="navbar navbar-expand-lg navbar-light px-4 px-lg-5 py-3 py-lg-0 sticky-top shadow-sm">
+                <a href="" class="navbar-brand p-0">
+                         
+                      <h1 class="m-0"> <img src="~/Images/favicon.png" alt="Logo" class="logo"/>Mam<span class="fs-5">System</span></h1>
+           
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+                    <span class="fa fa-bars"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarCollapse">
+                    <div class="navbar-nav ms-auto py-0">
+                        <a href="~/Home/Index" class="nav-item nav-link active">Home</a>
+                        <a href="~/Home/About" class="nav-item nav-link ">About</a>
+                        @if (Request.IsAuthenticated) 
+{  if (this.User.IsInRole("Admin") ) 
+{  <a class="nav-item nav-link " href="~/Account/Index">Users </a>}
+ else if (this.User.IsInRole("Committee")) 
+{ <a class="nav-item nav-link " href="~/Approval/Index">Request List  </a>}
+else if (this.User.IsInRole("Student")||this.User.IsInRole("Employee")) 
+{ <a class="nav-item nav-link " href="~/Excuse/Create">New Request  </a> }
+ }       
+                
+  <a href="#" class="nav-item nav-link">Service</a>
+  <a href="~/Home/Contact" class="nav-item nav-link">Contact</a>
+@if (Request.IsAuthenticated) 
+{ using (Html.BeginForm("Logoff", "Account", FormMethod.Post, new { id = "logoff" })) {
+        @Html.AntiForgeryToken()
+                     
+        <div class="nav-item dropdown">
+        <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
+      
+                <img src="~/Images/avatar5.png" width="35" height="35" class="rounded-circle">
+        </a>
+       
+             <div class="dropdown-menu m-0 dropdown-menu-end">
+         
+            <a class="dropdown-item" href="~/Manage/Index"> Profile</a>
+
+             
+               <a class="dropdown-item" href="~/Manage/ChangePassword">Change Password</a>
+                 <hr class="dropdown-divider">
+                 @if (this.User.IsInRole("Student") || this.User.IsInRole("Employee")) 
+{ 
+        
+        
+          <a class="dropdown-item" href="~/Excuse/Index"> Requested Excuses  </a>
+      <hr class="dropdown-divider">
+                 }
+      
+                <a class="dropdown-item" href="javascript:document.getElementById('logoff').submit()"><i class="glyphicon glyphicon-log-out"></i> Logout  </a>
+             
+           </div></div>
+      }  }     </div> 
+                @if (!Request.IsAuthenticated)
+                {<a href="~/Account/Login" class="btn btn-secondary text-light rounded-pill py-2 px-3 ms-5">Login</a>
+         
+                }
+                </div> 
+            </nav>
+             
+              </div>
+            <div class="container-xxl py-5 mb-5 mb-5 hero-header ">
+             
+                    <div class="row g-5 py-5">
+                        <div class="col-12 text-center">
+                          
+                           
+                        </div>
+                 
+              
+            </div>
+        </div>
+        <!-- Navbar & Hero End -->

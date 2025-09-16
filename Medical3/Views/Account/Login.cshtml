@@ -1,0 +1,72 @@
+﻿@model Medical3.Models.LoginViewModel
+
+@{
+    ViewBag.Title = "Login2";
+    Layout = "~/Views/Shared/_MainLayout2.cshtml";
+}
+
+<div class="container-fluid px-1 px-md-5 px-lg-1 px-xl-5 py-5 mx-auto">
+    <div class="card card0 border-0">
+        <div class="row d-flex">
+            <div class="col-lg-6">
+                <div class="card1 pb-5">
+                    <div class="row">
+                       <img src="~/Images/favicon.png" class="logo"/>
+                    </div>
+                    <div class="row px-3 justify-content-center mt-4 mb-5 border-line">
+                       <img src="~/Images/p3.png" class="image"/>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+              
+                           <div class="card2 card border-0 px-5 py-2 mt-5">
+                   @using (Html.BeginForm("Login", "Account", new { ReturnUrl = ViewBag.ReturnUrl }, FormMethod.Post, new { @class = "mb-3 mt-md-4", role = "form" }))
+            {
+                @Html.AntiForgeryToken()
+                
+                 <h2 class="mb-0 mr-4 mt-2 fw-bold mb-5 text-center"> Sign into your Account</h2>
+                 
+                            @Html.ValidationSummary("", new { @class = "text-danger" })
+                  <div class="mb-3">
+                     @Html.LabelFor(m => m.UserName, new { @class = "form-label" })
+                      @Html.TextBoxFor(m => m.UserName, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(m => m.UserName, "", new { @class = "text-danger" })
+                  </div>
+                  <div class="mb-3">
+                     @Html.LabelFor(m => m.Password, new { @class = "form-label" })
+                   
+                        @Html.PasswordFor(m => m.Password, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(m => m.Password, "", new { @class = "text-danger" })
+                  </div>
+                    <div class="mb-3">
+                        <div class="custom-control custom-checkbox custom-control-inline">
+                            @Html.CheckBoxFor(m => m.RememberMe, new { @class = "custom-control-input" })
+                            @Html.LabelFor(m => m.RememberMe, new { @class = "custom-control-label text-sm" })
+                        </div>
+                 
+                </div>
+                  <div class="d-grid mb-3 px-3">
+                    <button class="btn btn-blue text-center" type="submit">Login</button>
+                  </div>
+               } 
+                
+
+              </div>
+            </div>
+        </div>
+        <div class="bg-blue py-4">
+            <div class="row px-3">
+                <small class="ml-4 ml-sm-5 mb-2">Copyright &copy; 2023. All rights reserved.</small>
+                <div class="social-contact ml-4 ml-sm-auto">
+                    <span class="fa fa-facebook mr-4 text-sm"></span>
+                    <span class="fa fa-google-plus mr-4 text-sm"></span>
+                    <span class="fa fa-linkedin mr-4 text-sm"></span>
+                    <span class="fa fa-twitter mr-4 mr-sm-5 text-sm"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+

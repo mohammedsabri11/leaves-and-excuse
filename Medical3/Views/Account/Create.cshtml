@@ -1,0 +1,80 @@
+﻿@model Medical3.Models.SuperUser
+@{
+    ViewBag.Title = "Add a new user";
+}
+
+
+
+
+  <div class="container-xxl py-5">
+            <div class="container px-lg-2">
+                  <div class="row" >
+                      <div class="col-lg-6 col-md-6 ">
+                           </div>
+                         <div class="col-lg-6 col-md-6 " style="margin-top :-144px">
+                      <h3 class="fw-bold mb-2 text-uppercase text-center">Add New User</h3>
+               </div> </div>
+                
+                           <div class="card-body p-5 px-5">
+                <div class="row g-5">
+
+                    <div class="col-lg-6 col-md-6 " style="margin-top :-66px">
+                        <img class="img-fluid wow zoomIn" data-wow-delay="0.5s" src="~/Content/img/about.jpg">
+                    </div>
+       <div class="col-lg-6 col-md-6 " style="margin-top :-64px">
+           
+                   @using (Html.BeginForm("Create", "Account", FormMethod.Post, new { @class = "mb-3 mt-md-4", role = "form" }))
+            {
+                @Html.AntiForgeryToken()
+                
+                 
+                      @Html.ValidationSummary("", new { @class = "text-danger" }) 
+                           <div class="row  mb-4">
+                          <div class="col-lg-6 col-md-6 ">
+                    @Html.LabelFor(m => m.Name, new { @class = "form-label" })
+       
+            @Html.TextBoxFor(m => m.Name, new { @class = "form-control" })
+                        </div>
+                       <div class="col-lg-6 col-md-6 ">
+                     @Html.LabelFor(m => m.Email, new { @class = "form-label" })
+       
+            @Html.TextBoxFor(m => m.Email, new { @class = "form-control" })
+                       </div> </div>
+                         <div class="row  mb-4">
+                        <div class="col-lg-6 col-md-6 ">
+                     @Html.LabelFor(m => m.UserType, new { @class = "form-label" })
+       
+              @Html.DropDownList("UserType", null,new { @class = "form-select" })
+                      </div>
+                  <div class="col-lg-6 col-md-6">
+                    @Html.LabelFor(m => m.UserName, new { @class = "form-label" })
+       
+            @Html.TextBoxFor(m => m.UserName, new { @class = "form-control" })
+                        </div>
+                  
+                      </div>
+                         <div class="row  mb-4">
+                          <div class="col-lg-6 col-md-6">
+                  @Html.LabelFor(m => m.Password, new { @class = "form-label" })
+       
+                        @Html.PasswordFor(m => m.Password, new { @class = "form-control" })
+                          </div>
+                          <div class="col-lg-6 col-md-6 ">
+                     @Html.LabelFor(m => m.ConfirmPassword, new { @class = "form-label" })
+    
+            @Html.PasswordFor(m => m.ConfirmPassword, new { @class = "form-control" })
+                          </div></div>
+                        <div class="row  mb-4">
+                  <div class="col-lg-6 col-md-6  d-grid">
+                    <button class="btn btn-secondary text-light" type="submit">Create Account</button>
+                  </div>    </div> 
+               } 
+                
+
+              </div>
+            </div>
+          </div>
+        </div> </div>
+     
+    
+

@@ -1,0 +1,100 @@
+﻿@model Medical3.Models.Excuse
+@{
+    ViewBag.Title = "Request Edit  ";
+}
+
+@section Css
+  {
+<link href="~/Content/bootstrap-datetimepicker.min.css" rel="stylesheet" />
+}
+
+
+<div class="container-xxl py-5">
+            <div class="container px-lg-2">
+                  <div class="row" >
+                      <div class="col-lg-6 col-md-6 ">
+                           </div>
+                         <div class="col-lg-6 col-md-6 " style="margin-top :-166px">
+                      <h3 class="fw-bold mb-2 text-uppercase text-center">Edit Request </h3>
+               </div> </div>
+                
+                           <div class="card-body p-5 px-5">
+                <div class="row g-5">
+
+                    <div class="col-lg-6 col-md-6 " style="margin-top :-33px">
+                        <img class="img-fluid wow zoomIn" data-wow-delay="0.5s" src="~/Content/img/about.jpg">
+                    </div>
+       <div class="col-lg-6 col-md-6 " style="margin-top :-130px">
+               @using (Html.BeginForm("Edit", "Excuse", FormMethod.Post, new { @class = "mb-3 mt-md-4", role = "form", enctype = "multipart/form-data" }))
+            {
+                @Html.AntiForgeryToken()
+                
+                
+                       <div class="alert alert-danger" id="error-div" style="display:none">
+                           <span id="view-err"></span>
+                       </div>
+                      @Html.ValidationSummary("", new { @class = "text-danger" })
+                          @Html.HiddenFor(m => m.Id)
+                        @Html.HiddenFor(m => m.ImageName)
+                       @Html.HiddenFor(m => m.Status)
+                        @Html.HiddenFor(m => m.CreatedAt)
+                        @Html.HiddenFor(m => m.UserId)
+                  <div class="mb-3">
+                    @Html.LabelFor(m => m.Title, new { @class = "form-label" })
+       
+            @Html.TextBoxFor(m => m.Title, new { @class = "form-control" })
+                        </div>
+                  <div class="mb-3">
+                     @Html.LabelFor(m => m.Description, new { @class = "form-label" })
+       
+            @Html.TextAreaFor(m => m.Description, new { @class = "form-control" })
+                       </div>
+                         <div class="row mb-3">
+                             <div class="col-lg-6 col-md-6">
+                     @Html.LabelFor(m => m.StartDate, new { @class = "form-label" })
+       
+            @Html.TextBoxFor(m => m.StartDate, new { @class = "date-timepicker-picker form-control" })
+                       </div>  
+                      <div class="col-lg-6 col-md-6">
+                     @Html.LabelFor(m => m.EndDate, new { @class = "form-label" })
+       
+            @Html.TextBoxFor(m => m.EndDate, new { @class = "date-timepicker-picker form-control" })
+                       </div> </div>
+                          <div class="mb-3">
+                  @Html.LabelFor(m => m.ImageName, new { @class = "form-label" })
+       
+                         <input id="ImagePath" title="Upload an image" 
+                                  type="file" name="file" class="form-control" value="@Html.DisplayFor(m => m.ImageName)" accept=".jpg,.png,.gif" />
+                          </div>
+                          
+                 
+                
+                  <div class="d-grid">
+                    <button class="btn btn-secondary text-light" type="submit" id="save">Save</button>
+                  </div>
+               } 
+
+              </div>
+            </div>
+          </div>
+        </div> </div>
+ 
+ 
+@section Scripts {
+      <script src="~/Scripts/moment.min.js"></script>
+        <script src="~/Scripts/bootstrap-datetimepicker.min.js"></script>
+        <script src="~/Scripts/js_.js"></script>
+    <script >
+        $(function(){
+            $("#save2").click(function(){
+                if ($("#ImagePath").val() == "") {
+                    $("#error-div").fadeIn();
+                    $("#view-err").append("please select Image file");
+                    return false;
+
+                }
+            });
+        });
+    </script>
+} 
+
